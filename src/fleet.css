@@ -1,0 +1,1265 @@
+.fleet-page {
+  --fleet-bg: #06070a;
+  --fleet-surface: rgba(11, 13, 18, 0.86);
+  --fleet-surface-solid: #0d1016;
+  --fleet-surface-subtle: rgba(255, 255, 255, 0.04);
+  --fleet-text: #f4f5f7;
+  --fleet-muted: #9aa3b0;
+  --fleet-dim: #67707e;
+  --fleet-border: rgba(255, 255, 255, 0.13);
+  --fleet-border-strong: rgba(255, 255, 255, 0.28);
+  --fleet-border-soft: rgba(255, 255, 255, 0.075);
+  --fleet-accent: #5d96cc;
+  --fleet-accent-bright: #8ec0ee;
+  --fleet-accent-soft: rgba(93, 150, 204, 0.18);
+  --fleet-brass: #c8a96e;
+  --fleet-on-accent: #06080c;
+  --fleet-meter-track: rgba(255, 255, 255, 0.12);
+  --fleet-meter: #5d96cc;
+  --fleet-warn: #d8a348;
+  --fleet-danger: #d93832;
+  --fleet-map-bg: rgba(8, 10, 15, 0.88);
+  --fleet-map-land: #222936;
+  --fleet-map-stroke: rgba(255, 255, 255, 0.1);
+  --fleet-map-grid: #c2d4ea;
+  --fleet-radius: 0px;
+  --fleet-radius-sm: 0px;
+  --fleet-shadow: 0 10px 28px -18px rgba(0, 0, 0, 0.9);
+  --fleet-shadow-hover: 0 14px 32px -16px rgba(0, 0, 0, 0.95);
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  min-height: calc(100vh - 90px);
+  background: var(--fleet-bg);
+  color: var(--fleet-text);
+  font-size: 13px;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.fleet-page[data-fleet-style="atlas"] {
+  --fleet-bg: #f2f4f7;
+  --fleet-surface: #ffffff;
+  --fleet-surface-solid: #ffffff;
+  --fleet-surface-subtle: #f3f5f8;
+  --fleet-text: #0f172a;
+  --fleet-muted: #475569;
+  --fleet-dim: #8592a6;
+  --fleet-border: rgba(15, 23, 42, 0.09);
+  --fleet-border-strong: rgba(15, 23, 42, 0.16);
+  --fleet-border-soft: rgba(15, 23, 42, 0.06);
+  --fleet-accent: #2563eb;
+  --fleet-accent-bright: #1d4ed8;
+  --fleet-accent-soft: rgba(37, 99, 235, 0.1);
+  --fleet-brass: #9a6b24;
+  --fleet-on-accent: #ffffff;
+  --fleet-meter-track: #e9eef5;
+  --fleet-meter: #2563eb;
+  --fleet-warn: #c78318;
+  --fleet-danger: #d43f3a;
+  --fleet-map-bg: #ffffff;
+  --fleet-map-land: #dfe6f0;
+  --fleet-map-stroke: #dfe6f0;
+  --fleet-map-grid: #64748b;
+  --fleet-radius: 10px;
+  --fleet-radius-sm: 7px;
+  --fleet-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 6px 20px -12px rgba(15, 23, 42, 0.08);
+  --fleet-shadow-hover: 0 2px 4px rgba(15, 23, 42, 0.05), 0 14px 28px -12px rgba(15, 23, 42, 0.14);
+}
+
+/* Full-bleed Liberty City Executive Office night backdrop */
+.fleet-ambient {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.fleet-ambient::after {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 15%, rgba(93, 150, 204, 0.1) 0%, transparent 65%),
+    linear-gradient(180deg, rgba(6, 7, 10, 0.56) 0%, rgba(6, 7, 10, 0.78) 42%, rgba(6, 7, 10, 0.96) 100%);
+  content: "";
+}
+
+.fleet-ambient img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+  opacity: 0.44;
+  filter: saturate(0.55) contrast(1.12);
+}
+
+.fleet-ambient[data-atmosphere="gold"] img {
+  filter: sepia(0.38) saturate(0.88) contrast(1.1);
+}
+
+.fleet-ambient[data-atmosphere="rain"]::before {
+  position: absolute;
+  z-index: 1;
+  inset: -30%;
+  background: repeating-linear-gradient(102deg, transparent 0 38px, rgba(255, 255, 255, 0.05) 39px, transparent 40px 72px);
+  content: "";
+  animation: fleet-rain 2.2s linear infinite;
+}
+
+@keyframes fleet-rain {
+  to { transform: translate(50px, 90px); }
+}
+
+.fleet-page[data-fleet-style="atlas"] .fleet-ambient {
+  display: none;
+}
+
+.fleet-container {
+  max-width: 1560px;
+  margin: 0 auto;
+  padding: 20px 28px 36px;
+}
+
+.fleet-page button,
+.fleet-page select {
+  cursor: pointer;
+}
+
+.fleet-page button:focus-visible,
+.fleet-page select:focus-visible,
+.fleet-page input:focus-visible,
+.fleet-map-pin:focus-visible {
+  outline: 2px solid var(--fleet-accent);
+  outline-offset: 2px;
+}
+
+/* ==================== SECUROSERV EXECUTIVE HEADER ==================== */
+
+.fleet-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  gap: 16px;
+  border-bottom: 1px solid var(--fleet-border);
+}
+
+.fleet-header-copy {
+  min-width: 0;
+}
+
+.fleet-kicker {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--fleet-brass);
+  font: 600 10px var(--font-mono);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.fleet-header h1 {
+  margin: 0;
+  color: var(--fleet-text);
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.08;
+}
+
+.fleet-header-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: 7px;
+  gap: 8px;
+  color: var(--fleet-muted);
+  font: 500 11px var(--font-mono);
+  letter-spacing: 0.08em;
+}
+
+.fleet-meta-sep {
+  color: var(--fleet-dim);
+}
+
+.fleet-style-switch {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  border: 1px solid var(--fleet-border-strong);
+  border-radius: var(--fleet-radius-sm);
+  background: var(--fleet-surface);
+}
+
+.fleet-style-switch button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 30px;
+  padding: 5px 13px;
+  color: var(--fleet-muted);
+  font-family: var(--font-display);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: background-color 50ms linear, color 50ms linear;
+}
+
+.fleet-style-switch button:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--fleet-text);
+}
+
+.fleet-style-switch button.active {
+  background: var(--fleet-text);
+  color: var(--fleet-bg);
+}
+
+.fleet-page[data-fleet-style="atlas"] .fleet-style-switch {
+  padding: 3px;
+  border-color: transparent;
+  background: #e5e9f0;
+}
+
+.fleet-page[data-fleet-style="atlas"] .fleet-style-switch button {
+  border-radius: calc(var(--fleet-radius-sm) - 2px);
+  font-family: inherit;
+  letter-spacing: 0.02em;
+}
+
+.fleet-page[data-fleet-style="atlas"] .fleet-style-switch button.active {
+  background: #ffffff;
+  color: #0f172a;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12);
+}
+
+.fleet-live-dot,
+.fleet-map-legend i {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 7px;
+  height: 7px;
+  background: var(--fleet-accent);
+  box-shadow: 0 0 8px var(--fleet-accent);
+}
+
+.fleet-page[data-fleet-style="atlas"] .fleet-live-dot,
+.fleet-page[data-fleet-style="atlas"] .fleet-map-legend i {
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px var(--fleet-accent-soft);
+}
+
+.fleet-live-dot.offline,
+.fleet-map-legend .offline {
+  background: var(--fleet-danger);
+  box-shadow: 0 0 8px var(--fleet-danger);
+}
+
+/* ==================== SPLIT TACTICAL STAGE (RADAR + 2x3 INTEL) ==================== */
+
+.fleet-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1.85fr) minmax(336px, 1fr);
+  gap: 12px;
+  margin-bottom: 22px;
+  align-items: stretch;
+}
+
+.fleet-map {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.geo-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  margin-bottom: 8px;
+  padding: 7px 12px;
+  border: 1px solid var(--fleet-border);
+  border-left: 3px solid var(--fleet-brass);
+  border-radius: var(--fleet-radius-sm);
+  background: var(--fleet-surface);
+  color: var(--fleet-muted);
+  font-size: 11.5px;
+}
+
+.geo-status button {
+  flex-shrink: 0;
+  padding: 4px 10px;
+  border: 1px solid var(--fleet-accent);
+  color: var(--fleet-accent);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.geo-status button:hover {
+  background: var(--fleet-accent);
+  color: var(--fleet-on-accent);
+}
+
+.fleet-map-stage {
+  position: relative;
+  flex: 1;
+  min-height: 324px;
+  overflow: hidden;
+  border: 1px solid var(--fleet-border);
+  border-top: 2px solid var(--fleet-accent);
+  border-radius: var(--fleet-radius);
+  background: var(--fleet-map-bg);
+  box-shadow: var(--fleet-shadow);
+  backdrop-filter: blur(8px);
+}
+
+/* GTA Tactical L-shaped corner brackets */
+.fleet-corner {
+  position: absolute;
+  z-index: 3;
+  width: 10px;
+  height: 10px;
+  pointer-events: none;
+}
+
+.fleet-corner.tl { top: 6px; left: 6px; border-top: 1.5px solid var(--fleet-brass); border-left: 1.5px solid var(--fleet-brass); }
+.fleet-corner.tr { top: 6px; right: 6px; border-top: 1.5px solid var(--fleet-brass); border-right: 1.5px solid var(--fleet-brass); }
+.fleet-corner.bl { bottom: 6px; left: 6px; border-bottom: 1.5px solid var(--fleet-brass); border-left: 1.5px solid var(--fleet-brass); }
+.fleet-corner.br { bottom: 6px; right: 6px; border-bottom: 1.5px solid var(--fleet-brass); border-right: 1.5px solid var(--fleet-brass); }
+
+.fleet-page[data-fleet-style="atlas"] .fleet-corner {
+  display: none;
+}
+
+.fleet-page[data-fleet-style="atlas"] .fleet-map-stage {
+  border-top-width: 1px;
+  border-top-color: var(--fleet-border);
+  backdrop-filter: none;
+}
+
+.fleet-map-stage > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.fleet-map-grid {
+  color: var(--fleet-map-grid);
+}
+
+.fleet-map-glow {
+  color: var(--fleet-accent);
+}
+
+.fleet-map-land {
+  fill: var(--fleet-map-land);
+  stroke: var(--fleet-map-stroke);
+  stroke-width: 0.7;
+  stroke-linejoin: round;
+}
+
+.fleet-map-overlay-head {
+  position: absolute;
+  top: 14px;
+  right: 18px;
+  left: 18px;
+  z-index: 2;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.fleet-map-title-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.fleet-map-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--fleet-brass);
+  font: 600 9.5px var(--font-mono);
+  letter-spacing: 0.16em;
+}
+
+.fleet-map-title {
+  color: var(--fleet-text);
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.fleet-map-legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--fleet-muted);
+  font: 500 10.5px var(--font-mono);
+  letter-spacing: 0.08em;
+}
+
+.fleet-map-legend i.offline {
+  margin-left: 10px;
+}
+
+.fleet-map-footer {
+  position: absolute;
+  right: 18px;
+  bottom: 12px;
+  left: 18px;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--fleet-dim);
+  font: 500 10px var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+@keyframes fleet-pin-pulse {
+  0% { opacity: 0.55; transform: scale(0.75); }
+  70% { opacity: 0; transform: scale(1.9); }
+  100% { opacity: 0; transform: scale(1.9); }
+}
+
+.fleet-map-pin {
+  cursor: pointer;
+  outline: none;
+}
+
+.fleet-map-pin .pin-hit {
+  fill: transparent;
+}
+
+.fleet-map-pin .pin-pulse {
+  fill: none;
+  stroke: var(--fleet-accent);
+  stroke-width: 1.1;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: fleet-pin-pulse 3s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
+}
+
+.fleet-map-pin.is-offline .pin-pulse {
+  stroke: var(--fleet-danger);
+}
+
+.fleet-map-pin .pin-halo {
+  fill: color-mix(in srgb, var(--fleet-accent) 20%, transparent);
+  stroke: color-mix(in srgb, var(--fleet-accent) 60%, transparent);
+  stroke-width: 1;
+}
+
+.fleet-map-pin .pin-core {
+  fill: var(--fleet-accent-bright);
+  stroke: var(--fleet-bg);
+  stroke-width: 1.5;
+}
+
+.fleet-map-pin.is-approximate .pin-halo {
+  stroke-dasharray: 2 2;
+}
+
+.fleet-map-pin.is-offline .pin-core {
+  fill: var(--fleet-danger);
+}
+
+.fleet-map-pin.is-offline .pin-halo {
+  fill: color-mix(in srgb, var(--fleet-danger) 20%, transparent);
+  stroke: color-mix(in srgb, var(--fleet-danger) 65%, transparent);
+}
+
+.fleet-map-pin:hover .pin-halo,
+.fleet-map-pin.selected .pin-halo,
+.fleet-map-pin:focus-visible .pin-halo {
+  fill: color-mix(in srgb, var(--fleet-accent) 32%, transparent);
+  stroke: var(--fleet-text);
+  stroke-width: 1.5;
+}
+
+.fleet-map-pin .pin-count-bg {
+  fill: var(--fleet-text);
+  stroke: var(--fleet-bg);
+  stroke-width: 1;
+}
+
+.fleet-map-pin .pin-count {
+  fill: var(--fleet-bg);
+  font: 700 9.5px var(--font-mono);
+  text-anchor: middle;
+}
+
+.fleet-map-pin .pin-label {
+  fill: var(--fleet-text);
+  font: 600 10.5px var(--font-mono);
+  paint-order: stroke;
+  stroke: var(--fleet-bg);
+  stroke-width: 3.5px;
+}
+
+.fleet-map-popup {
+  position: absolute;
+  top: 48px;
+  right: 18px;
+  z-index: 4;
+  width: min(268px, calc(100% - 36px));
+  max-height: calc(100% - 84px);
+  padding: 12px;
+  overflow: auto;
+  border: 1px solid var(--fleet-border-strong);
+  border-top: 2px solid var(--fleet-accent);
+  border-radius: var(--fleet-radius-sm);
+  background: var(--fleet-surface-solid);
+  box-shadow: 0 18px 36px -12px rgba(0, 0, 0, 0.7);
+}
+
+.fleet-map-popup-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--fleet-border-soft);
+}
+
+.fleet-map-popup-head > div {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: 7px;
+}
+
+.fleet-map-popup-head b {
+  overflow: hidden;
+  font-size: 12.5px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fleet-map-popup-badge {
+  padding: 1px 6px;
+  background: var(--fleet-accent-soft);
+  color: var(--fleet-accent-bright);
+  font: 600 10px var(--font-mono);
+}
+
+.fleet-map-popup-head button {
+  flex-shrink: 0;
+  color: var(--fleet-muted);
+  font-size: 17px;
+  line-height: 1;
+}
+
+.fleet-map-popup > small {
+  display: block;
+  margin-top: 6px;
+  color: var(--fleet-muted);
+  font-size: 10.5px;
+}
+
+.fleet-map-popup > button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin-top: 4px;
+  padding: 7px 8px;
+  gap: 8px;
+  color: var(--fleet-text);
+  text-align: left;
+  font-size: 11.5px;
+  transition: background-color 40ms linear, color 40ms linear;
+}
+
+.fleet-map-popup > button:hover {
+  background: var(--fleet-text);
+  color: var(--fleet-bg);
+}
+
+.fleet-map-popup > button span {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: 7px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fleet-map-empty {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  color: var(--fleet-muted);
+  font-size: 12px;
+  transform: translate(-50%, -50%);
+}
+
+/* Right Column: 2x3 SecuroServ Intel Matrix */
+.fleet-summary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.fleet-summary-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+  padding: 13px 15px;
+  border: 1px solid var(--fleet-border);
+  border-radius: var(--fleet-radius);
+  background: var(--fleet-surface);
+  box-shadow: var(--fleet-shadow);
+  backdrop-filter: blur(8px);
+  transition: border-color 100ms ease;
+}
+
+.fleet-summary-card:hover {
+  border-color: var(--fleet-border-strong);
+}
+
+.fleet-summary-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.fleet-summary-label {
+  color: var(--fleet-muted);
+  font-family: var(--font-display);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.fleet-summary-code {
+  color: var(--fleet-brass);
+  font: 600 9.5px var(--font-mono);
+  opacity: 0.78;
+}
+
+.fleet-summary-card strong {
+  display: block;
+  margin: 7px 0 3px;
+  color: var(--fleet-text);
+  font: 700 clamp(18px, 1.45vw, 23px) var(--font-mono);
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fleet-summary-card small {
+  display: block;
+  color: var(--fleet-dim);
+  font: 400 10.5px var(--font-mono);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fleet-summary-card > .fleet-meter {
+  margin-top: 8px;
+}
+
+.fleet-accent {
+  color: var(--fleet-accent-bright) !important;
+}
+
+.fleet-brass {
+  color: var(--fleet-brass) !important;
+}
+
+.fleet-danger {
+  color: var(--fleet-danger) !important;
+}
+
+/* ==================== TOOLBAR (GTA PAUSE SUBMENU) ==================== */
+
+.fleet-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 18px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--fleet-border);
+}
+
+.fleet-tabs {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.fleet-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.fleet-tabs button {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 6px;
+  min-height: 32px;
+  padding: 5px 13px;
+  border: 1px solid var(--fleet-border-soft);
+  border-radius: var(--fleet-radius-sm);
+  background: var(--fleet-surface);
+  color: var(--fleet-muted);
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: background-color 45ms linear, color 45ms linear, border-color 45ms linear;
+}
+
+.fleet-tabs button:hover {
+  border-color: var(--fleet-border-strong);
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--fleet-text);
+}
+
+.fleet-tabs button.active {
+  border-color: var(--fleet-text);
+  background: var(--fleet-text);
+  color: var(--fleet-bg);
+}
+
+.fleet-tabs small {
+  font: 600 10px var(--font-mono);
+  opacity: 0.68;
+}
+
+.fleet-toolbar-right {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 8px;
+}
+
+.fleet-search {
+  display: flex;
+  align-items: center;
+  width: 228px;
+  min-height: 32px;
+  padding: 0 11px;
+  gap: 8px;
+  border: 1px solid var(--fleet-border);
+  border-radius: var(--fleet-radius-sm);
+  background: var(--fleet-surface);
+  color: var(--fleet-dim);
+  transition: border-color 120ms ease;
+}
+
+.fleet-search:focus-within {
+  border-color: var(--fleet-accent);
+  color: var(--fleet-accent);
+}
+
+.fleet-search input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: var(--fleet-text);
+  font-size: 12px;
+}
+
+.fleet-search input::placeholder {
+  color: var(--fleet-dim);
+}
+
+.fleet-toolbar select {
+  flex-shrink: 0;
+  min-height: 32px;
+  padding: 4px 28px 4px 11px;
+  appearance: none;
+  border: 1px solid var(--fleet-border);
+  border-radius: var(--fleet-radius-sm);
+  background:
+    var(--fleet-surface)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%239aa3b0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
+    no-repeat right 9px center;
+  color: var(--fleet-text);
+  font-size: 12px;
+}
+
+.fleet-toolbar select option {
+  background: var(--fleet-surface-solid);
+  color: var(--fleet-text);
+}
+
+/* ==================== SERVER GROUPS & TARGET DOSSIER CARDS ==================== */
+
+.fleet-group {
+  margin-top: 22px;
+}
+
+.fleet-group:first-of-type {
+  margin-top: 0;
+}
+
+.fleet-group-heading {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+  gap: 10px;
+}
+
+.fleet-group-heading > span {
+  color: var(--fleet-text);
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.fleet-group-heading small {
+  padding: 1px 6px;
+  background: var(--fleet-surface-subtle);
+  border: 1px solid var(--fleet-border-soft);
+  color: var(--fleet-brass);
+  font: 600 10px var(--font-mono);
+}
+
+.fleet-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: 12px;
+}
+
+.fleet-server {
+  position: relative;
+  min-width: 0;
+  padding: 14px 16px 12px;
+  overflow: hidden;
+  border: 1px solid var(--fleet-border);
+  border-top: 2px solid var(--fleet-border-strong);
+  border-radius: var(--fleet-radius);
+  background: var(--fleet-surface);
+  box-shadow: var(--fleet-shadow);
+  backdrop-filter: blur(8px);
+  transition: border-color 100ms ease, box-shadow 120ms ease;
+}
+
+.fleet-server:hover {
+  border-color: var(--fleet-border-strong);
+  border-top-color: var(--fleet-accent);
+  box-shadow: var(--fleet-shadow-hover);
+}
+
+.fleet-server.is-offline {
+  border-top-color: var(--fleet-danger);
+}
+
+.fleet-page[data-fleet-style="atlas"] .fleet-server {
+  border-top-width: 1px;
+  border-top-color: var(--fleet-border);
+  backdrop-filter: none;
+}
+
+.fleet-page[data-fleet-style="atlas"] .fleet-server.is-offline {
+  border-top: 2px solid var(--fleet-danger);
+}
+
+.fleet-server-head {
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--fleet-border-soft);
+}
+
+.fleet-server-title {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 8px;
+  color: var(--fleet-text);
+  text-align: left;
+}
+
+.fleet-server-title h3 {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  font-family: var(--font-display);
+  font-size: 15.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fleet-page[data-fleet-style="atlas"] .fleet-server-title h3 {
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+}
+
+.fleet-server-title:hover h3 {
+  color: var(--fleet-accent-bright);
+}
+
+.fleet-server-title img {
+  flex-shrink: 0;
+  width: 19px;
+  height: 13px;
+  border: 1px solid var(--fleet-border-soft);
+  object-fit: cover;
+}
+
+.fleet-server-sub {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 5px;
+  gap: 10px;
+  color: var(--fleet-muted);
+  font-size: 11px;
+}
+
+.fleet-server-sub > span:first-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fleet-server-uptime {
+  flex-shrink: 0;
+  color: var(--fleet-dim);
+  font: 500 10.5px var(--font-mono);
+}
+
+.fleet-server-uptime.is-offline {
+  color: var(--fleet-danger);
+  font-weight: 600;
+}
+
+/* 2x2 Authentic GTA V 5-Segment Stat Bars */
+.fleet-resources {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 12px 0;
+  gap: 11px 16px;
+}
+
+.fleet-resource-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 5px;
+  gap: 6px;
+  color: var(--fleet-muted);
+  font-size: 11px;
+}
+
+.fleet-resource-head b {
+  color: var(--fleet-text);
+  font: 600 11.5px var(--font-mono);
+}
+
+.fleet-resource-head b.is-warn {
+  color: var(--fleet-warn);
+}
+
+.fleet-resource-head b.is-critical {
+  color: var(--fleet-danger);
+}
+
+.fleet-meter {
+  position: relative;
+  height: 5px;
+  overflow: hidden;
+  background: var(--fleet-meter-track);
+}
+
+/* Iconic GTA V 5-segment attribute bar dividers */
+.fleet-meter::after {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0 calc(20% - 2px),
+    var(--fleet-surface-solid) calc(20% - 2px) 20%
+  );
+  pointer-events: none;
+  content: "";
+}
+
+.fleet-page[data-fleet-style="atlas"] .fleet-meter {
+  height: 3.5px;
+  border-radius: 999px;
+}
+
+.fleet-page[data-fleet-style="atlas"] .fleet-meter::after {
+  display: none;
+}
+
+.fleet-meter i {
+  display: block;
+  height: 100%;
+  background: var(--fleet-meter);
+  transition: width 0.35s ease;
+}
+
+.fleet-page[data-fleet-style="atlas"] .fleet-meter i {
+  border-radius: 999px;
+}
+
+.fleet-meter i.warn {
+  background: var(--fleet-warn);
+}
+
+.fleet-meter i.critical {
+  background: var(--fleet-danger);
+}
+
+.fleet-resource small {
+  display: block;
+  margin-top: 4px;
+  color: var(--fleet-dim);
+  font: 400 10px/1.35 var(--font-mono);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Network & Expiry */
+.fleet-network-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: 10px 0;
+  gap: 8px;
+  border-top: 1px solid var(--fleet-border-soft);
+}
+
+.fleet-network-grid > div {
+  min-width: 0;
+}
+
+.fleet-network-grid span {
+  display: block;
+  color: var(--fleet-dim);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.fleet-network-grid b {
+  display: block;
+  margin: 3px 0 1px;
+  color: var(--fleet-text);
+  font: 600 12px/1.3 var(--font-mono);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fleet-network-grid small {
+  display: block;
+  color: var(--fleet-dim);
+  font: 400 10px/1.35 var(--font-mono);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Compact Latency & Loss */
+.fleet-ping {
+  padding: 10px 0 9px;
+  border-top: 1px solid var(--fleet-border-soft);
+}
+
+.fleet-ping-row {
+  margin: 0 0 8px;
+}
+
+.fleet-ping-row:last-child {
+  margin-bottom: 0;
+}
+
+.fleet-ping-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
+  gap: 8px;
+}
+
+.fleet-ping-title > span {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--fleet-muted);
+  font: 400 10.5px var(--font-mono);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fleet-ping-metrics {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 7px;
+  font: 500 10.5px var(--font-mono);
+}
+
+.fleet-ping-metrics b {
+  color: var(--fleet-text);
+  font-weight: 500;
+}
+
+.fleet-ping-metrics .fleet-ping-loss {
+  color: var(--fleet-dim);
+}
+
+.fleet-ping-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 8px;
+}
+
+.fleet-segments {
+  display: flex;
+  height: 4px;
+  gap: 1.5px;
+}
+
+.fleet-segments i {
+  flex: 1;
+  min-width: 0;
+  background: var(--fleet-meter-track);
+}
+
+.fleet-empty-line {
+  margin: 0;
+  padding: 4px 0;
+  color: var(--fleet-dim);
+  font-size: 11px;
+}
+
+/* Footer Line with GTA Instant-Invert Action */
+.fleet-server-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 9px;
+  border-top: 1px solid var(--fleet-border-soft);
+}
+
+.fleet-connections {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--fleet-dim);
+  font: 400 10.5px var(--font-mono);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fleet-connections b {
+  color: var(--fleet-muted);
+  font-weight: 500;
+}
+
+.fleet-server-detail {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 4px;
+  padding: 3px 8px;
+  border: 1px solid var(--fleet-border);
+  border-radius: var(--fleet-radius-sm);
+  color: var(--fleet-text);
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: background-color 40ms linear, color 40ms linear, border-color 40ms linear;
+}
+
+.fleet-server-detail:hover {
+  border-color: var(--fleet-text);
+  background: var(--fleet-text);
+  color: var(--fleet-bg);
+}
+
+.fleet-empty {
+  padding: 64px 20px;
+  border: 1px dashed var(--fleet-border);
+  border-radius: var(--fleet-radius);
+  margin-top: 16px;
+  color: var(--fleet-muted);
+  text-align: center;
+}
+
+/* ==================== RESPONSIVE ==================== */
+
+@media (min-width: 1560px) {
+  .fleet-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+@media (max-width: 1160px) {
+  .fleet-stage { grid-template-columns: 1fr; }
+  .fleet-map-stage { min-height: 290px; }
+  .fleet-summary { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .fleet-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fleet-container { padding: 18px 20px 30px; }
+  .fleet-toolbar { align-items: stretch; flex-direction: column; gap: 10px; }
+  .fleet-toolbar-right { width: 100%; }
+  .fleet-search { flex: 1; width: auto; }
+}
+
+@media (max-width: 640px) {
+  .fleet-container { padding: 14px 12px 26px; }
+  .fleet-header { align-items: flex-start; flex-direction: column; gap: 10px; }
+  .fleet-header h1 { font-size: 22px; }
+  .fleet-style-switch { width: 100%; }
+  .fleet-style-switch button { flex: 1; }
+  .fleet-map-stage { min-height: 210px; }
+  .fleet-map-footer > span:first-child { display: none; }
+  .fleet-map-footer > span:last-child { margin-left: auto; }
+  .fleet-map-popup { top: 44px; right: 10px; width: min(250px, calc(100% - 20px)); }
+  .fleet-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .fleet-summary-card { padding: 11px 12px; }
+  .fleet-summary-card strong { font-size: 16px; }
+  .fleet-toolbar-right { flex-direction: column; align-items: stretch; }
+  .fleet-toolbar select { width: 100%; }
+  .fleet-grid { grid-template-columns: 1fr; gap: 12px; }
+  .fleet-server { padding: 14px 15px 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fleet-ambient[data-atmosphere="rain"]::before,
+  .fleet-map-pin .pin-pulse { animation: none; }
+  .fleet-page, .fleet-server, .fleet-meter i { transition: none; }
+}

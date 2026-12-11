@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.env.local
+.env.*.local
+tsconfig.tsbuildinfo
+release/*.zip
+*.log
+.DS_Store
+Thumbs.db

@@ -1,0 +1,265 @@
+{
+  "name": {
+    "zh-CN": "自由城",
+    "en": "Liberty City"
+  },
+  "short": "LibertyCity",
+  "description": {
+    "zh-CN": "双视觉 GTA 探针主题：黑白钢蓝办公室或浅色 Atlas 面板，含资源汇总、全球地图、分组服务器与线路历史。",
+    "en": "A dual-style GTA monitor with a monochrome executive office or light Atlas inventory, fleet summaries, a global map, grouped servers, and network history."
+  },
+  "version": "1.2.0",
+  "author": "Liberty City Ops",
+  "url": "https://github.com/sanqixy-sudo/komari-theme-liberty-city",
+  "preview": "preview.png",
+  "configuration": {
+    "type": "managed",
+    "name": {
+      "zh-CN": "自由城主题设置",
+      "en": "Liberty City Settings"
+    },
+    "data": [
+      {
+        "type": "title",
+        "name": {
+          "zh-CN": "基础与战术 HUD",
+          "en": "General & Tactical HUD"
+        }
+      },
+      {
+        "key": "org_name",
+        "type": "string",
+        "default": "",
+        "name": {
+          "zh-CN": "自定义显示名称（留空默认显示站名）",
+          "en": "Custom Display Name (Defaults to Site Name)"
+        },
+        "help": {
+          "zh-CN": "留空默认显示 Komari 站点名称；填写后将同步替换浏览器标签页标题、顶部导航、首页大标题、开场加载画面与页脚名称。",
+          "en": "Leave blank to display your Komari site name. When set, replaces browser tab title, header, overview heading, loading screen, and footer."
+        }
+      },
+      {
+        "key": "enable_sound",
+        "type": "switch",
+        "default": false,
+        "name": {
+          "zh-CN": "启用战术合成音效",
+          "en": "Enable Tactical SFX"
+        },
+        "help": {
+          "zh-CN": "使用 Web Audio 合成 GTA 风格菜单切换、准星锁定与天基炮充能音效（前端也可随时静音）。",
+          "en": "Synthesizes lightweight menu click, target lock, and orbital scan sound effects."
+        }
+      },
+      {
+        "key": "reduce_flashing",
+        "type": "switch",
+        "default": false,
+        "name": {
+          "zh-CN": "减弱警灯闪烁与震动",
+          "en": "Reduce Flashing & Shake"
+        },
+        "help": {
+          "zh-CN": "开启后关闭 4~5 星红蓝警灯频闪和轨道扫描微震动。",
+          "en": "Disables red/blue siren flashing and scan camera shake for comfort."
+        }
+      },
+      {
+        "type": "title",
+        "name": {
+          "zh-CN": "CEO 办公室（汇总页）",
+          "en": "CEO Executive Office (Overview)"
+        }
+      },
+      {
+        "key": "fleet_style",
+        "type": "select",
+        "options": "gta,atlas",
+        "default": "gta",
+        "name": {
+          "zh-CN": "首页默认视觉方案",
+          "en": "Default Overview Style"
+        },
+        "help": {
+          "zh-CN": "gta=黑白钢蓝办公室夜景；atlas=浅色高密度资产面板。访客仍可在首页即时切换，选择会保存在当前浏览器。",
+          "en": "gta = monochrome executive office; atlas = light high-density inventory. Visitors can switch on the overview and keep their choice in this browser."
+        }
+      },
+      {
+        "key": "ceo_bg_url",
+        "type": "string",
+        "default": "",
+        "name": {
+          "zh-CN": "自定义 CEO 办公室背景图 URL",
+          "en": "Custom CEO Office Background URL"
+        },
+        "help": {
+          "zh-CN": "留空将使用主题内置的高清自由城 CEO 办公室落地窗夜景；填入图片 URL 可替换为自己的游戏截图。",
+          "en": "Leave blank to use the built-in panoramic executive office night view, or enter a custom image URL."
+        }
+      },
+      {
+        "key": "ceo_atmosphere",
+        "type": "select",
+        "options": "night,gold,rain",
+        "default": "night",
+        "name": {
+          "zh-CN": "办公室氛围滤镜",
+          "en": "Office Atmosphere"
+        },
+        "help": {
+          "zh-CN": "night=深夜冷调 / gold=落日暖金 / rain=霓虹细雨。",
+          "en": "night = deep twilight, gold = warm golden hour, rain = neon rain glass."
+        }
+      },
+      {
+        "key": "show_billing_stats",
+        "type": "switch",
+        "default": true,
+        "name": {
+          "zh-CN": "展示月度运维资产估值",
+          "en": "Show Monthly Asset Cost"
+        },
+        "help": {
+          "zh-CN": "汇总已配置价格节点的剩余价值估算，并在服务器卡片显示价格、账期与余值。",
+          "en": "Shows estimated remaining value in the summary and price, billing cycle, and residual value on server cards."
+        }
+      },
+      {
+        "type": "title",
+        "name": {
+          "zh-CN": "天基炮控制台（探针页）",
+          "en": "Orbital Cannon (Nodes Probe)"
+        }
+      },
+      {
+        "key": "orbital_default_optics",
+        "type": "select",
+        "options": "satellite,thermal,link",
+        "default": "satellite",
+        "name": {
+          "zh-CN": "默认光学滤镜",
+          "en": "Default Optics Mode"
+        },
+        "help": {
+          "zh-CN": "satellite=真实暗色卫星 / thermal=热成像过载图 / link=全球 Ping 探测链路。",
+          "en": "satellite = dark earth imagery, thermal = load heat signature, link = ping latency arcs."
+        }
+      },
+      {
+        "key": "orbital_scanlines",
+        "type": "switch",
+        "default": true,
+        "name": {
+          "zh-CN": "启用卫星 CRT 扫描线",
+          "en": "Enable Satellite Scanlines"
+        },
+        "help": {
+          "zh-CN": "在天基炮卫星视口上叠加细腻的战术扫描线与暗角。",
+          "en": "Overlays subtle tactical scanlines and vignette over the satellite viewport."
+        }
+      },
+      {
+        "key": "ip_geolocation_enabled",
+        "type": "switch",
+        "default": true,
+        "name": {
+          "zh-CN": "启用节点 IP 城市定位",
+          "en": "Enable IP-based City Location"
+        },
+        "help": {
+          "zh-CN": "默认开启。自动根据节点公网 IP 查询精准城市并持久缓存到本地；如需关闭请在此处切换。手动坐标始终优先。",
+          "en": "Enabled by default. Automatically resolves precise cities from public node IPs with local caching. Toggle here to disable; manual coordinates always take priority."
+        }
+      },
+      {
+        "key": "custom_coordinates",
+        "type": "richtext",
+        "default": "",
+        "name": {
+          "zh-CN": "自定义节点精准坐标（JSON）",
+          "en": "Custom Node Coordinates (JSON)"
+        },
+        "help": {
+          "zh-CN": "可选 JSON 对象，键为节点 UUID 或节点名，值为 [纬度, 经度] 或城市名。例：{\"Tokyo-01\": [35.68, 139.76], \"US-LA\": \"Los Angeles\"}。也可直接在节点标签写 loc:34.05,-118.24。",
+          "en": "Optional JSON mapping node UUID or name to [lat, lng] or city name, e.g. {\"US-LA\": [34.05, -118.24]}."
+        }
+      },
+      {
+        "type": "title",
+        "name": {
+          "zh-CN": "犯罪星级阈值（事件页）",
+          "en": "Wanted Level Thresholds (Events)"
+        }
+      },
+      {
+        "key": "warn_cpu_threshold",
+        "type": "number",
+        "default": 75,
+        "name": {
+          "zh-CN": "CPU 预警阈值（% · 1~2 星）",
+          "en": "CPU Warning Threshold (%)"
+        }
+      },
+      {
+        "key": "crit_cpu_threshold",
+        "type": "number",
+        "default": 90,
+        "name": {
+          "zh-CN": "CPU 严重阈值（% · 3 星）",
+          "en": "CPU Critical Threshold (%)"
+        }
+      },
+      {
+        "key": "warn_ram_threshold",
+        "type": "number",
+        "default": 80,
+        "name": {
+          "zh-CN": "内存预警阈值（% · 1~2 星）",
+          "en": "RAM Warning Threshold (%)"
+        }
+      },
+      {
+        "key": "crit_ram_threshold",
+        "type": "number",
+        "default": 92,
+        "name": {
+          "zh-CN": "内存严重阈值（% · 3 星）",
+          "en": "RAM Critical Threshold (%)"
+        }
+      },
+      {
+        "key": "warn_disk_threshold",
+        "type": "number",
+        "default": 85,
+        "name": {
+          "zh-CN": "磁盘预警阈值（%）",
+          "en": "Disk Warning Threshold (%)"
+        }
+      },
+      {
+        "key": "lockdown_offline_count",
+        "type": "number",
+        "default": 2,
+        "name": {
+          "zh-CN": "5 星全城戒严离线节点数",
+          "en": "5-Star Lockdown Offline Count"
+        },
+        "help": {
+          "zh-CN": "同时离线的节点达到该数量时，全局通缉升至最高 5 星。",
+          "en": "Number of simultaneous offline nodes required to trigger 5-star global lockdown."
+        }
+      },
+      {
+        "key": "expire_warn_days",
+        "type": "number",
+        "default": 7,
+        "name": {
+          "zh-CN": "临期预警天数",
+          "en": "Expiry Warning Days"
+        }
+      }
+    ]
+  }
+}
