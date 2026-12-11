@@ -4,7 +4,7 @@
 
 **GTA V / SecuroServ 风格 [Komari Monitor](https://github.com/komari-monitor/komari) 探针主题 · by sanqixy**
 
-[![Version](https://img.shields.io/badge/version-1.2.0-5d96cc?style=flat-square)](https://github.com/sanqixy-sudo/komari-theme-liberty-city/releases)
+[![Version](https://img.shields.io/badge/version-1.2.1-5d96cc?style=flat-square)](https://github.com/sanqixy-sudo/komari-theme-liberty-city/releases)
 [![Komari Theme](https://img.shields.io/badge/Komari-Theme-c8a96e?style=flat-square)](https://github.com/komari-monitor/komari)
 [![React 19](https://img.shields.io/badge/React-19-61dafb?style=flat-square&logo=react&logoColor=white)](https://react.dev/)
 [![License](https://img.shields.io/badge/license-MIT-white?style=flat-square)](LICENSE)
@@ -73,7 +73,7 @@
 
 ### 方式一：直接下载预构建安装包（推荐）
 
-1. 前往 [Releases 页面](https://github.com/sanqixy-sudo/komari-theme-liberty-city/releases/latest) 下载 `LibertyCity-v1.2.0.zip`。
+1. 前往 [Releases 页面](https://github.com/sanqixy-sudo/komari-theme-liberty-city/releases/latest) 下载 `LibertyCity-v1.2.1.zip`。
 2. 登录你的 Komari 管理后台，进入 **主题管理** → 上传并启用该 ZIP 包。
 3. 进入 **自由城主题设置** 按需微调自定义显示名称、默认视觉方案、办公室背景图、氛围滤镜或自定义节点坐标。
 
@@ -86,7 +86,7 @@ npm install
 npm run package
 ```
 
-构建完成后，安装包生成在 `release/LibertyCity-v1.2.0.zip`，可使用校验脚本检查完整性：
+构建完成后，安装包生成在 `release/LibertyCity-v1.2.1.zip`，可使用校验脚本检查完整性：
 
 ```bash
 node scripts/verify-release.mjs
