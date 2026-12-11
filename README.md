@@ -2,7 +2,7 @@
 
 # 自由城 · Liberty City
 
-**GTA V / SecuroServ 风格 [Komari Monitor](https://github.com/komari-monitor/komari) 探针主题**
+**GTA V / SecuroServ 风格 [Komari Monitor](https://github.com/komari-monitor/komari) 探针主题 · by sanqixy**
 
 [![Version](https://img.shields.io/badge/version-1.2.0-5d96cc?style=flat-square)](https://github.com/sanqixy-sudo/komari-theme-liberty-city/releases)
 [![Komari Theme](https://img.shields.io/badge/Komari-Theme-c8a96e?style=flat-square)](https://github.com/komari-monitor/komari)
